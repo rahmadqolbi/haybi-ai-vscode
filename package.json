@@ -1,0 +1,115 @@
+{
+  "name": "haybi-ai",
+  "displayName": "HAYBI AI",
+  "description": "AI Assistant powered by HAYBI AI — chat, inline suggestions, code generation",
+  "version": "1.0.0",
+  "publisher": "haybi",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "haybi.setApiKey",
+        "title": "HAYBI AI: Set API Key"
+      },
+      {
+        "command": "haybi.explainCode",
+        "title": "HAYBI AI: Jelaskan Kode Ini"
+      },
+      {
+        "command": "haybi.fixCode",
+        "title": "HAYBI AI: Perbaiki Bug"
+      },
+      {
+        "command": "haybi.generateCode",
+        "title": "HAYBI AI: Generate Kode"
+      },
+      {
+        "command": "haybi.openChat",
+        "title": "HAYBI AI: Buka Chat"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "haybi.explainCode",
+          "group": "haybi@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "haybi.fixCode",
+          "group": "haybi@2",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "haybi.generateCode",
+          "group": "haybi@3"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "haybi-sidebar",
+          "title": "HAYBI AI",
+          "icon": "$(comment-discussion)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "HAYBI AI",
+      "properties": {
+        "haybi.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key HAYBI AI kamu"
+        },
+        "haybi.model": {
+          "type": "string",
+          "default": "claude-haiku-4-5",
+          "description": "Model AI yang digunakan"
+        },
+        "haybi.inlineSuggestion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Aktifkan inline suggestion"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "haybi.explainCode",
+        "key": "ctrl+shift+e",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "haybi.openChat",
+        "key": "ctrl+shift+h"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
